@@ -1,0 +1,16 @@
+FINANCIAL FRAUD EVIDENCE REPORT
+
+Case Number: CASE-005
+Title: Financial Fraud Evidence Investigation
+
+This document contains sample digital evidence
+collected during an investigation of suspected
+financial fraud.
+
+Evidence Type: Financial Records
+Status: Under Investigation
+
+The evidence is stored securely in SecureDoc
+for investigation and integrity verification.
+
+This is a sample document created for SecureDoc demonstration.

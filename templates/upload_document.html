@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document Management - SecureDoc</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: whitesmoke;
+        }
+
+        .header {
+            background: navy;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 20px;
+            border: 1px solid lightgray;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        input[type="file"] {
+            background: white;
+        }
+
+        button {
+            padding: 12px 22px;
+            background: navy;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        .info {
+            background: aliceblue;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: navy;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>SecureDoc</h1>
+    <p>Document Management</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Upload Document</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p style="background: lightgreen; color: green; padding: 12px; border-radius: 6px;">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="info">
+            Upload a case-related document. SecureDoc generates a
+            <strong>SHA-256 digital fingerprint</strong> to help verify
+            document integrity.
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Case</label>
+
+            <select name="case_id" required>
+
+                <option value="">Select Case</option>
+
+                {% for case in cases %}
+
+                <option value="{{ case.case_id }}">
+                    {{ case.case_number }} - {{ case.title }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label>Document Type</label>
+
+            <input
+                type="text"
+                name="document_type"
+                placeholder="Example: Evidence, Report, FIR"
+                required
+            >
+
+            <label>Select Document</label>
+
+            <input
+                type="file"
+                name="document"
+                required
+            >
+
+            <button type="submit">
+                Upload Document
+            </button>
+
+        </form>
+
+        <a class="back" href="/dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

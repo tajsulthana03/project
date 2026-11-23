@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search & Retrieval - SecureDoc</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: whitesmoke;
+        }
+
+        .header {
+            background: navy;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px gray;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 11px;
+            border: 1px solid gray;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 11px 20px;
+            background: navy;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: navy;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid lightgray;
+        }
+
+        tr:hover {
+            background: whitesmoke;
+        }
+
+        .details {
+            display: inline-block;
+            padding: 8px 12px;
+            background: navy;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .details:hover {
+            background: darkblue;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: navy;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 20px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>SecureDoc</h1>
+    <p>Search & Retrieval</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Saved Cases</h2>
+
+        <p>
+            Search legal and investigation cases using case number
+            or case title.
+        </p>
+
+        <form method="GET" action="/view-cases" class="search-box">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Enter case number or title"
+                value="{{ request.args.get('search', '') }}"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+        {% if cases %}
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Case Number</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Action</th>
+            </tr>
+
+            {% for case in cases %}
+
+            <tr>
+
+                <td>
+                    {{ case.case_id }}
+                </td>
+
+                <td>
+                    {{ case.case_number }}
+                </td>
+
+                <td>
+                    {{ case.title }}
+                </td>
+
+                <td>
+                    {{ case.status }}
+                </td>
+
+                <td>
+                    {{ case.created_at }}
+                </td>
+
+                <td>
+
+                    <a
+                        class="details"
+                        href="{{ url_for('case_details', case_id=case.case_id) }}"
+                    >
+                        View Details
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p class="empty">
+            No matching cases found.
+        </p>
+
+        {% endif %}
+
+        <a class="back" href="/dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

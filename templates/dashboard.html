@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SecureDoc Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: whitesmoke;
+        }
+
+        .header {
+            background-color: navy;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: navy;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background-color: navy;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .logout {
+            margin-top: 30px;
+        }
+
+        .logout a {
+            color: red;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>SecureDoc</h1>
+    <p>Secure Digital Document Management System</p>
+</div>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome, {{ username }}!</h2>
+        <p>Your Role: <strong>{{ role }}</strong></p>
+    </div>
+
+    {% if role == "admin" %}
+
+<div style="background: whitesmoke; padding: 15px; margin: 20px 0; border-radius: 8px; text-align: center;">
+
+    <strong>🔔 Pending User Approvals:</strong>
+    {{ pending_users }}
+
+    <br><br>
+
+    <a href="{{ url_for('manage_users') }}"
+       style="color: navy; font-weight: bold; text-decoration: none;">
+        Open User Management
+    </a>
+
+</div>
+
+{% endif %}
+    <h2>System Modules</h2>
+
+    <div class="modules">
+        {% if role == "admin" %}
+
+<div class="card">
+
+    <h3>👥 User Management</h3>
+
+    <p>
+        Manage registered users and approve pending accounts.
+    </p>
+
+    <a href="/manage-users">
+        Manage Users
+    </a>
+
+</div>
+
+{% endif %}
+
+        {% if role in ["admin", "investigator"] %}
+        <div class="card">
+            <h3>📁 Case Management</h3>
+            <p>Create and manage legal or investigation cases.</p>
+            <a href="/cases">Open</a>
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <h3>🔎 Search & Retrieval</h3>
+            <p>Search and retrieve saved cases quickly.</p>
+            <a href="/view-cases">Search</a>
+        </div>
+
+        {% if role in ["admin", "investigator", "forensic_officer"] %}
+        <div class="card">
+            <h3>📄 Document Management</h3>
+            <p>Upload and manage case-related documents.</p>
+            <a href="/upload-document">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>🛡️ Document Integrity</h3>
+            <p>Verify documents using SHA-256.</p>
+            <a href="/documents">Verify</a>
+        </div>
+        {% endif %}
+
+        {% if role in ["admin", "auditor"] %}
+        <div class="card">
+            <h3>📋 Audit & Activity</h3>
+            <p>View system activities and security logs.</p>
+            <a href="/audit-logs">View Logs</a>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>

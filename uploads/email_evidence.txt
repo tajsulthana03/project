@@ -1,0 +1,12 @@
+EMAIL COMMUNICATION EVIDENCE REPORT
+
+Case Number: CASE-003
+Title: Email Communication Investigation
+
+This document contains sample email evidence
+collected for investigation purposes.
+
+Evidence Type: Email Communication
+Status: Under Investigation
+
+This is a sample document created for SecureDoc demonstration.

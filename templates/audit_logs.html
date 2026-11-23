@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Audit Logs - SecureDoc</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: whitesmoke;
+        }
+
+        .header {
+            background: navy;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px gray;
+        }
+
+        .description {
+            color: gray;
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            background: navy;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid lightgray;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background: whitesmoke;
+        }
+
+        .action {
+            font-weight: bold;
+            color: navy;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .failed {
+            color: red;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: gray;
+            padding: 20px 0;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            margin-right: 20px;
+            color: navy;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: darkblue;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>SecureDoc</h1>
+
+    <p>Audit & Activity Tracking</p>
+
+</div>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+        <h2>System Activity Logs</h2>
+
+
+        <p class="description">
+
+            SecureDoc records important user activities to provide
+            security monitoring, accountability and traceability.
+
+        </p>
+
+
+        {% if logs %}
+
+
+        <table>
+
+          <tr>
+    <th>Log ID</th>
+    <th>User</th>
+    <th>Action</th>
+    <th>Entity Type</th>
+    <th>Entity ID</th>
+    <th>Details</th>
+    <th>Date & Time</th>
+</tr>
+
+{% for log in logs %}
+
+<tr>
+
+    <td>{{ log.log_id }}</td>
+
+    <td>{{ log.username }}</td>
+
+    <td class="action">
+        {{ log.action }}
+    </td>
+
+    <td>{{ log.entity_type }}</td>
+
+    <td>{{ log.entity_id }}</td>
+
+    <td>{{ log.details }}</td>
+
+    <td>{{ log.created_at }}</td>
+
+</tr> 
+
+
+            {% endfor %}
+
+
+        </table>
+
+
+        {% else %}
+
+
+        <p class="empty">
+
+            No audit activities recorded yet.
+
+        </p>
+
+
+        {% endif %}
+
+
+        <a class="back" href="/dashboard">
+            ← Back to Dashboard
+        </a>
+
+
+        <a class="back" href="/view-cases">
+            ← Search & Retrieval
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

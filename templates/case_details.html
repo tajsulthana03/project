@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Case Details - SecureDoc</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: whitesmoke;
+        }
+
+        .header {
+            background: navy;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px gray;
+        }
+
+        .case-title {
+            color: navy;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            line-height: 1.8;
+        }
+
+        .info strong {
+            color: navy;
+        }
+
+        .status {
+            background: lightgreen;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: navy;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid lightgray;
+        }
+
+        tr:hover {
+            background: whitesmoke;
+        }
+
+        /* VIEW DOCUMENT BUTTON */
+
+        .view {
+            display: inline-block;
+            background: navy;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .view:hover {
+            background: darkblue;
+        }
+
+        /* VERIFY INTEGRITY BUTTON */
+
+        .verify {
+            display: inline-block;
+            background: darkgreen;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .verify:hover {
+            background: green;
+        }
+
+        .hash {
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        .empty {
+            color: gray;
+            padding: 15px 0;
+        }
+
+        .back {
+            display: inline-block;
+            margin-right: 20px;
+            color: navy;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: darkblue;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>SecureDoc</h1>
+
+    <p>Case Details</p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- CASE INFORMATION -->
+
+    <div class="card">
+
+        <h2 class="case-title">
+
+            {{ case.case_number }} -
+            {{ case.title }}
+
+        </h2>
+
+
+        <div class="info">
+
+            <p>
+                <strong>Case Number:</strong>
+                {{ case.case_number }}
+            </p>
+
+
+            <p>
+                <strong>Case Title:</strong>
+                {{ case.title }}
+            </p>
+
+
+            <p>
+                <strong>Description:</strong>
+                {{ case.description }}
+            </p>
+
+
+            <p>
+
+                <strong>Status:</strong>
+
+                <span class="status">
+                    {{ case.status }}
+                </span>
+
+            </p>
+
+
+            <p>
+                <strong>Created At:</strong>
+                {{ case.created_at }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CASE DOCUMENTS -->
+
+    <div class="card">
+
+        <h2>Case Documents</h2>
+
+
+        {% if documents %}
+
+
+        <table>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>File Name</th>
+
+                <th>Document Type</th>
+
+                <th>SHA-256 Hash</th>
+
+                <th>Uploaded At</th>
+
+                <th>Action</th>
+
+            </tr>
+
+
+            {% for document in documents %}
+
+
+            <tr>
+
+                <td>
+                    {{ document.document_id }}
+                </td>
+
+
+                <td>
+                    {{ document.file_name }}
+                </td>
+
+
+                <td>
+                    {{ document.document_type }}
+                </td>
+
+
+                <td class="hash">
+                    {{ document.sha256_hash }}
+                </td>
+
+
+                <td>
+                    {{ document.uploaded_at }}
+                </td>
+
+
+                <td>
+
+                    <a
+                        class="view"
+                        href="{{ url_for('view_document', document_id=document.document_id) }}"
+                        target="_blank"
+                    >
+                        View Document
+                    </a>
+
+                    <br>
+
+                    <a
+                        class="verify"
+                        href="{{ url_for('verify_document', document_id=document.document_id) }}"
+                    >
+                        Verify Integrity
+                    </a>
+
+                </td>
+
+            </tr>
+
+
+            {% endfor %}
+
+
+        </table>
+
+
+        {% else %}
+
+
+        <p class="empty">
+            No documents have been uploaded for this case yet.
+        </p>
+
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <a class="back" href="/view-cases">
+        ← Back to Saved Cases
+    </a>
+
+
+    <a class="back" href="/dashboard">
+        ← Back to Dashboard
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Management - SecureDoc</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: whitesmoke;
+        }
+
+        .header {
+            background: navy;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 20px;
+            border: 1px solid lightgray;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            padding: 12px 22px;
+            background: navy;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: navy;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>SecureDoc</h1>
+    <p>Case Management</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Create New Case</h2>
+
+        <p>Create and manage legal or investigation cases.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <hr><br>
+
+        <form method="POST">
+
+            <label>Case Number</label>
+            <input
+                type="text"
+                name="case_number"
+                placeholder="Example: CASE-004"
+                required
+            >
+
+            <label>Case Title</label>
+            <input
+                type="text"
+                name="title"
+                placeholder="Enter case title"
+                required
+            >
+
+            <label>Description</label>
+            <textarea
+                name="description"
+                rows="6"
+                placeholder="Enter case description"
+            ></textarea>
+
+            <label>Status</label>
+            <select name="status">
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Closed">Closed</option>
+            </select>
+
+            <button type="submit">Save Case</button>
+
+        </form>
+
+        <a class="back" href="/dashboard">← Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

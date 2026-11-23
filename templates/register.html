@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html> <head>     <title>SecureDoc - Register\</title>
+
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: whitesmoke;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .register-box {
+        background: white;
+        width: 400px;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+        text-align: center;
+        color: navy;
+        margin-bottom: 5px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: dimgray;
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 6px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid lightgray;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        background: navy;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: darkblue;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 18px;
+    }
+
+    .login-link a {
+        color: navy;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .message {
+        text-align: center;
+        color: darkorange;
+        margin-bottom: 15px;
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<div class="register-box">
+
+
+<h1>SecureDoc</h1>
+
+<div class="subtitle">
+    Create a New Account
+</div>
+
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<form method="POST">
+
+    <label>Username</label>
+    <input type="text" name="username" required>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">
+        Request Account
+    </button>
+
+</form>
+
+<div class="login-link">
+    Already have an account?
+    <a href="{{ url_for('login') }}">Login</a>
+</div>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document Integrity - SecureDoc</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: whitesmoke;
+        }
+
+        .header {
+            background: navy;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: navy;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid lightgray;
+            word-break: break-word;
+        }
+
+        tr:hover {
+            background: whitesmoke;
+        }
+
+        .verify {
+            display: inline-block;
+            padding: 8px 12px;
+            background: navy;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .verify:hover {
+            background: darkblue;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: navy;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: gray;
+            padding: 20px 0;
+        }
+
+        .hash {
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>SecureDoc</h1>
+    <p>Document Integrity Verification</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Uploaded Documents</h2>
+
+        <p>
+            Verify document integrity using the stored
+            <strong>SHA-256 digital fingerprint</strong>.
+        </p>
+
+        {% if documents %}
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>File Name</th>
+                <th>Case</th>
+                <th>Document Type</th>
+                <th>SHA-256 Hash</th>
+                <th>Uploaded At</th>
+                <th>Action</th>
+            </tr>
+
+            {% for document in documents %}
+
+            <tr>
+
+                <td>{{ document.document_id }}</td>
+
+                <td>{{ document.file_name }}</td>
+                <td>{{ document.case_number }}</td>
+
+                <td>{{ document.document_type }}</td>
+
+                <td class="hash">
+                    {{ document.sha256_hash }}
+                </td>
+
+                <td>{{ document.uploaded_at }}</td>
+
+                <td>
+                    <a
+                        class="verify"
+                        href="/verify-document/{{ document.document_id }}"
+                    >
+                        Verify Integrity
+                    </a>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p class="empty">No documents found.</p>
+
+        {% endif %}
+
+        <a class="back" href="/dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
