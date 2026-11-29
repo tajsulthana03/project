@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Document Integrity Verification</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .document-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .info {
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        .hash {
+            background: #f1f1f1;
+            padding: 10px;
+            word-break: break-all;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .verify-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 18px;
+            background: #198754;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .verify-btn:hover {
+            background: #146c43;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            color: #666;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        Document Integrity Verification
+    </h1>
+
+    <p class="subtitle">
+        Verify document integrity using the stored
+        <strong>SHA-256 digital fingerprint</strong>.
+    </p>
+
+
+    {% if documents %}
+
+        {% for document in documents %}
+
+        <div class="card">
+
+            <div class="document-name">
+                {{ document.file_name }}
+            </div>
+
+            <div class="info">
+
+                <strong>Case Number:</strong>
+                {{ document.case_number }}
+
+                <br>
+
+                <strong>Case Title:</strong>
+                {{ document.title }}
+
+                <br>
+
+                <strong>Document Type:</strong>
+                {{ document.document_type }}
+
+                <br>
+
+                <strong>Uploaded At:</strong>
+                {{ document.uploaded_at }}
+
+                <br><br>
+
+                <strong>Stored SHA-256:</strong>
+
+                <div class="hash">
+                    {{ document.sha256_hash }}
+                </div>
+
+            </div>
+
+            <a
+                class="verify-btn"
+                href="{{ url_for('verify_document', document_id=document.document_id) }}"
+            >
+                Verify Integrity
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>No documents found.</h2>
+
+            <p>
+                There are no documents available for
+                integrity verification.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+   <!-- BACK TO DASHBOARD -->
+
+<div style="
+    text-align: center;
+    margin: 35px 0 25px 0;
+">
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        style="
+            display: inline-block;
+            background: #173b7a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        "
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
+</div>
+
+</body>
+
+</html>

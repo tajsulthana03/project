@@ -1,171 +1,540 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Document Integrity - SecureDoc</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SecureDoc - Document Management</title>
 
     <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: whitesmoke;
+            background: #f4f6f8;
+            color: #222;
         }
+
+        /* =========================
+           HEADER
+        ========================= */
 
         .header {
-            background: navy;
+            background: #173b7a;
             color: white;
             padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .header h1 {
+        .header-left h1 {
             margin: 0;
+            font-size: 28px;
         }
+
+        .header-left p {
+            margin: 6px 0 0;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .logout-button {
+            background: white;
+            color: #173b7a;
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .logout-button:hover {
+            background: #e9eef7;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
 
         .container {
-            width: 94%;
-            max-width: 1200px;
-            margin: 30px auto;
+            width: 92%;
+            max-width: 1300px;
+            margin: 35px auto;
         }
+
+        /* =========================
+           PAGE TITLE
+        ========================= */
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h2 {
+            margin: 0;
+            color: #173b7a;
+            font-size: 26px;
+        }
+
+        .page-title p {
+            margin-top: 8px;
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* =========================
+           CARD
+        ========================= */
 
         .card {
             background: white;
-            padding: 25px;
+            padding: 28px;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #173b7a;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
+            margin-top: 10px;
+            min-width: 950px;
         }
 
         th {
-            background: navy;
+            background: #173b7a;
             color: white;
-            padding: 12px;
+            padding: 13px;
             text-align: left;
+            white-space: nowrap;
+            font-size: 14px;
         }
 
         td {
-            padding: 12px;
-            border-bottom: 1px solid lightgray;
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
             word-break: break-word;
+            font-size: 14px;
         }
 
         tr:hover {
-            background: whitesmoke;
+            background: #f7f9fc;
         }
 
-        .verify {
-            display: inline-block;
-            padding: 8px 12px;
-            background: navy;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-
-        .verify:hover {
-            background: darkblue;
-        }
-
-        .back {
-            display: inline-block;
-            margin-top: 20px;
-            color: navy;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .empty {
-            color: gray;
-            padding: 20px 0;
-        }
+        /* =========================
+           HASH
+        ========================= */
 
         .hash {
             font-family: monospace;
-            font-size: 12px;
+            font-size: 11px;
+            max-width: 220px;
+            word-break: break-all;
+            color: #555;
         }
+
+        /* =========================
+           ACTION BUTTONS
+        ========================= */
+
+        .button {
+            display: inline-block;
+            padding: 8px 13px;
+            margin: 2px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+        }
+
+        .view {
+            background: #198754;
+        }
+
+        .view:hover {
+            background: #146c43;
+        }
+
+        .verify {
+            background: #173b7a;
+        }
+
+        .verify:hover {
+            background: #0f2b5c;
+        }
+
+        .permission {
+            background: #d97706;
+        }
+
+        .permission:hover {
+            background: #b45309;
+        }
+
+        /* =========================
+           EMPTY MESSAGE
+        ========================= */
+
+        .empty {
+            color: #777;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        /* =========================
+           BACK TO DASHBOARD
+        ========================= */
+
+        .back-container {
+            text-align: center;
+            margin: 35px 0 25px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #173b7a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .back-button:hover {
+            background: #0f2b5c;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .header {
+                padding: 18px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .page-title h2 {
+                font-size: 22px;
+            }
+
+            .logout-button {
+                padding: 8px 15px;
+            }
+        }
+
     </style>
+
 </head>
 
 <body>
 
-<div class="header">
-    <h1>SecureDoc</h1>
-    <p>Document Integrity Verification</p>
-</div>
 
-<div class="container">
+    <!-- =========================
+         HEADER
+    ========================= -->
 
-    <div class="card">
+    <div class="header">
 
-        <h2>Uploaded Documents</h2>
+        <div class="header-left">
 
-        <p>
-            Verify document integrity using the stored
-            <strong>SHA-256 digital fingerprint</strong>.
-        </p>
+            <h1>
+                SecureDoc
+            </h1>
 
-        {% if documents %}
+            <p>
+                Secure Digital Document Management System
+            </p>
 
-        <table>
+        </div>
 
-            <tr>
-                <th>ID</th>
-                <th>File Name</th>
-                <th>Case</th>
-                <th>Document Type</th>
-                <th>SHA-256 Hash</th>
-                <th>Uploaded At</th>
-                <th>Action</th>
-            </tr>
 
-            {% for document in documents %}
-
-            <tr>
-
-                <td>{{ document.document_id }}</td>
-
-                <td>{{ document.file_name }}</td>
-                <td>{{ document.case_number }}</td>
-
-                <td>{{ document.document_type }}</td>
-
-                <td class="hash">
-                    {{ document.sha256_hash }}
-                </td>
-
-                <td>{{ document.uploaded_at }}</td>
-
-                <td>
-                    <a
-                        class="verify"
-                        href="/verify-document/{{ document.document_id }}"
-                    >
-                        Verify Integrity
-                    </a>
-                </td>
-
-            </tr>
-
-            {% endfor %}
-
-        </table>
-
-        {% else %}
-
-        <p class="empty">No documents found.</p>
-
-        {% endif %}
-
-        <a class="back" href="/dashboard">
-            ← Back to Dashboard
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout-button"
+        >
+            Logout
         </a>
 
     </div>
 
-</div>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <div class="container">
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-title">
+
+            <h2>
+                Document Management
+            </h2>
+
+            <p>
+                View, verify and manage uploaded legal and investigation documents.
+            </p>
+
+        </div>
+
+
+
+        <!-- DOCUMENT CARD -->
+
+        <div class="card">
+
+            <h3>
+                Uploaded Documents
+            </h3>
+
+
+            {% if documents %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    ID
+                                </th>
+
+                                <th>
+                                    File Name
+                                </th>
+
+                                <th>
+                                    Case
+                                </th>
+
+                                <th>
+                                    Document Type
+                                </th>
+
+                                <th>
+                                    SHA-256 Hash
+                                </th>
+
+                                <th>
+                                    Uploaded At
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                        {% for document in documents %}
+
+                            <tr>
+
+
+                                <!-- ID -->
+
+                                <td>
+                                    {{ loop.index }}
+                                </td>
+
+
+                                <!-- FILE NAME -->
+
+                                <td>
+                                    {{ document.file_name }}
+                                </td>
+
+
+                                <!-- CASE -->
+
+                                <td>
+                                    {{ document.case_number }}
+                                </td>
+
+
+                                <!-- DOCUMENT TYPE -->
+
+                                <td>
+                                    {{ document.document_type }}
+                                </td>
+
+
+                                <!-- SHA-256 -->
+
+                                <td class="hash">
+                                    {{ document.sha256_hash }}
+                                </td>
+
+
+                                <!-- UPLOADED AT -->
+
+                                <td>
+                                    {{ document.uploaded_at }}
+                                </td>
+
+
+                                <!-- ACTIONS -->
+
+                                <td>
+
+
+                                    <!-- OPEN -->
+
+                                    <a
+                                        href="{{ url_for('view_document', document_id=document.document_id) }}"
+                                        class="button view"
+                                    >
+                                        Open
+                                    </a>
+
+
+                                    <!-- VERIFY -->
+
+                                    <a
+                                        href="{{ url_for('verify_document', document_id=document.document_id) }}"
+                                        class="button verify"
+                                    >
+                                        Verify
+                                    </a>
+
+
+                                    <!-- PERMISSION -->
+
+                                    {% if session.get('role') in ['admin', 'super_admin'] %}
+
+                                        <a
+                                            href="{{ url_for('document_permissions', document_id=document.document_id) }}"
+                                            class="button permission"
+                                        >
+                                            Permission
+                                        </a>
+
+                                    {% endif %}
+
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            {% else %}
+
+                <p class="empty">
+                    No documents found.
+                </p>
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        <!-- =========================
+             BACK TO DASHBOARD
+        ========================= -->
+
+        <div class="back-container">
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="back-button"
+            >
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        SecureDoc
+
+    </footer>
+
 
 </body>
+
 </html>

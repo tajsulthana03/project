@@ -1,2 +1,0 @@
-SecureDoc Test Evidence
-This is a sample investigation document.This file was modified for testing.

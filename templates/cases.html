@@ -11,7 +11,7 @@
         }
 
         .header {
-            background: navy;
+            background: #173b7a;
             color: white;
             padding: 20px 40px;
         }
@@ -20,9 +20,13 @@
             margin: 0;
         }
 
+        .header p {
+            margin-bottom: 0;
+        }
+
         .container {
             width: 90%;
-            max-width: 800px;
+            max-width: 1000px;
             margin: 30px auto;
         }
 
@@ -31,6 +35,7 @@
             padding: 30px;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
         }
 
         label {
@@ -39,7 +44,9 @@
             font-weight: bold;
         }
 
-        input, textarea, select {
+        input,
+        textarea,
+        select {
             width: 100%;
             padding: 11px;
             margin-bottom: 20px;
@@ -54,7 +61,7 @@
 
         button {
             padding: 12px 22px;
-            background: navy;
+            background: #173b7a;
             color: white;
             border: none;
             border-radius: 6px;
@@ -63,88 +70,317 @@
         }
 
         button:hover {
-            background: darkblue;
-        }
-
-        .back {
-            display: inline-block;
-            margin-top: 20px;
-            color: navy;
-            text-decoration: none;
-            font-weight: bold;
+            background: #0f2b5c;
         }
 
         .message {
             color: green;
             font-weight: bold;
         }
+
+        .case-box {
+            border: 1px solid lightgray;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            background: #fafafa;
+        }
+
+        .case-box h3 {
+            margin-top: 0;
+            color: #173b7a;
+        }
+
+        .case-detail {
+            margin: 8px 0;
+        }
+
+        .case-label {
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 15px;
+            background: #e8f5e9;
+            color: green;
+            font-weight: bold;
+        }
+
+        .permission {
+            margin-top: 12px;
+            padding: 10px;
+            background: #eef3ff;
+            border-radius: 6px;
+        }
+
+        .no-cases {
+            color: #666;
+            padding: 15px 0;
+        }
+
+        /* BACK TO DASHBOARD */
+        .back-container {
+            text-align: center;
+            margin: 35px 0 25px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #173b7a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .back-button:hover {
+            background: #0f2b5c;
+        }
     </style>
 </head>
 
 <body>
 
-<div class="header">
-    <h1>SecureDoc</h1>
-    <p>Case Management</p>
-</div>
-
-<div class="container">
-
-    <div class="card">
-
-        <h2>Create New Case</h2>
-
-        <p>Create and manage legal or investigation cases.</p>
-
-        {% with messages = get_flashed_messages() %}
-            {% for message in messages %}
-                <p class="message">{{ message }}</p>
-            {% endfor %}
-        {% endwith %}
-
-        <hr><br>
-
-        <form method="POST">
-
-            <label>Case Number</label>
-            <input
-                type="text"
-                name="case_number"
-                placeholder="Example: CASE-004"
-                required
-            >
-
-            <label>Case Title</label>
-            <input
-                type="text"
-                name="title"
-                placeholder="Enter case title"
-                required
-            >
-
-            <label>Description</label>
-            <textarea
-                name="description"
-                rows="6"
-                placeholder="Enter case description"
-            ></textarea>
-
-            <label>Status</label>
-            <select name="status">
-                <option value="Open">Open</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Closed">Closed</option>
-            </select>
-
-            <button type="submit">Save Case</button>
-
-        </form>
-
-        <a class="back" href="/dashboard">← Back to Dashboard</a>
-
+    <!-- HEADER -->
+    <div class="header">
+        <h1>SecureDoc</h1>
+        <p>Case Management</p>
     </div>
 
-</div>
+
+    <div class="container">
+
+        <!-- FLASH MESSAGES -->
+        <div class="card">
+
+            {% with messages = get_flashed_messages() %}
+
+                {% for message in messages %}
+
+                    <p class="message">
+                        {{ message }}
+                    </p>
+
+                {% endfor %}
+
+            {% endwith %}
+
+        </div>
+
+
+        <!-- CREATE CASE -->
+        <div class="card">
+
+            <h2>Create New Case</h2>
+
+            <p>
+                Create and manage legal or investigation cases.
+            </p>
+
+            <hr>
+
+            <br>
+
+            <form method="POST">
+
+                <label>
+                    Case Number
+                </label>
+
+                <input
+                    type="text"
+                    name="case_number"
+                    placeholder="Example: CASE-006"
+                    required
+                >
+
+
+                <label>
+                    Case Title
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter case title"
+                    required
+                >
+
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    name="description"
+                    rows="6"
+                    placeholder="Enter case description"
+                ></textarea>
+
+
+                <label>
+                    Status
+                </label>
+
+                <select name="status">
+
+                    <option value="Open">
+                        Open
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Closed">
+                        Closed
+                    </option>
+
+                </select>
+
+
+                <button type="submit">
+                    Save Case
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- CASE LIST -->
+        <div class="card">
+
+            <h2>
+                Available Cases
+            </h2>
+
+            <p>
+                Cases available to your account based on your role and permissions.
+            </p>
+
+            <hr>
+
+
+            {% if cases %}
+
+                {% for case in cases %}
+
+                    <div class="case-box">
+
+                        <h3>
+                            {{ case.case_number }}
+                        </h3>
+
+
+                        <div class="case-detail">
+
+                            <span class="case-label">
+                                Case Title:
+                            </span>
+
+                            {{ case.title }}
+
+                        </div>
+
+
+                        <div class="case-detail">
+
+                            <span class="case-label">
+                                Description:
+                            </span>
+
+                            {{ case.description or "No description provided." }}
+
+                        </div>
+
+
+                        <div class="case-detail">
+
+                            <span class="case-label">
+                                Status:
+                            </span>
+
+                            <span class="status">
+                                {{ case.status }}
+                            </span>
+
+                        </div>
+
+
+                        {% if case.station_name %}
+
+                            <div class="case-detail">
+
+                                <span class="case-label">
+                                    Police Station:
+                                </span>
+
+                                {{ case.station_name }}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if case.can_read is defined or case.can_write is defined %}
+
+                            <div class="permission">
+
+                                <strong>
+                                    Your Permissions:
+                                </strong>
+
+                                {% if case.can_read == 1 %}
+                                    Read
+                                {% endif %}
+
+                                {% if case.can_read == 1 and case.can_write == 1 %}
+                                    |
+                                {% endif %}
+
+                                {% if case.can_write == 1 %}
+                                    Write
+                                {% endif %}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+            {% else %}
+
+                <p class="no-cases">
+                    No cases are currently assigned to your account.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- BACK TO DASHBOARD -->
+        <div class="back-container">
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="back-button"
+            >
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
 
 </body>
 </html>

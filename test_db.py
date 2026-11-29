@@ -11,16 +11,18 @@ try:
         user="root",
         password="tajsulthana0313@",
         database="securedoc",
-        connect_timeout=5
+        connect_timeout=5,
+        cursorclass=pymysql.cursors.DictCursor
     )
 
     print("3. CONNECTED SUCCESSFULLY!")
 
     cursor = connection.cursor()
-    cursor.execute("SELECT DATABASE();")
+
+    cursor.execute("SELECT DATABASE() AS database_name;")
     result = cursor.fetchone()
 
-    print("4. Database:", result[0])
+    print("4. Database:", result["database_name"])
 
     cursor.close()
     connection.close()

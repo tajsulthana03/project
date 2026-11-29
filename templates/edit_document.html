@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Document - SecureDoc</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: whitesmoke;
+        }
+
+        .header {
+            background: navy;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid lightgray;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        input[type="file"] {
+            background: white;
+        }
+
+        .current {
+            background: aliceblue;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: navy;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        .cancel {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 12px 22px;
+            background: gray;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .message {
+            background: lightgreen;
+            color: green;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: navy;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>SecureDoc</h1>
+    <p>Edit Document</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Update Document</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="current">
+
+            <strong>Current Document:</strong>
+            {{ document.file_name }}
+
+            <br><br>
+
+            <strong>Case:</strong>
+            {{ document.case_number }} -
+            {{ document.title }}
+
+            <br><br>
+
+            <strong>Current SHA-256:</strong>
+
+            <div style="word-break: break-all; margin-top: 5px;">
+                {{ document.sha256_hash }}
+            </div>
+
+        </div>
+
+        <!-- IMPORTANT:
+             enctype is required for file upload
+        -->
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <label for="document_type">
+                Document Type
+            </label>
+
+            <input
+                type="text"
+                id="document_type"
+                name="document_type"
+                value="{{ document.document_type }}"
+                required
+            >
+
+            <label for="document">
+                Select New Document
+            </label>
+
+            <input
+                type="file"
+                id="document"
+                name="document"
+                required
+            >
+
+            <button type="submit">
+                Update Document
+            </button>
+
+            <a
+                href="{{ url_for('case_details', case_id=document.case_id) }}"
+                class="cancel"
+            >
+                Cancel
+            </a>
+
+        </form>
+
+       <!-- BACK TO DASHBOARD -->
+
+<div style="
+    text-align: center;
+    margin: 35px 0 25px 0;
+">
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        style="
+            display: inline-block;
+            background: #173b7a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        "
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</div>
+
+</body>
+</html>

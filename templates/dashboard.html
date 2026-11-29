@@ -1,174 +1,663 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>SecureDoc Dashboard</title>
 
     <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            background-color: whitesmoke;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef2f7;
+            color: #263238;
         }
 
-        .header {
-            background-color: navy;
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            min-height: 70px;
+            background: #173b7a;
             color: white;
-            padding: 20px 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 12px 35px;
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
         }
 
-        .header h1 {
-            margin: 0;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            background: white;
+            color: #173b7a;
+
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #173b7a;
+
+            text-decoration: none;
+
+            padding: 9px 18px;
+
+            border-radius: 6px;
+
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #e9eef7;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
 
         .container {
-            width: 90%;
-            max-width: 1100px;
-            margin: 30px auto;
+            width: 92%;
+            max-width: 1200px;
+            margin: 35px auto;
         }
 
-        .welcome {
+        /* =========================
+           WELCOME CARD
+        ========================= */
+
+        .welcome-card {
             background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+            border-radius: 12px;
+
+            padding: 28px 30px;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+            margin-bottom: 30px;
+
+            border-left: 5px solid #173b7a;
         }
 
-        .modules {
+        .welcome-card h1 {
+            margin: 0 0 8px 0;
+
+            color: #173b7a;
+
+            font-size: 27px;
+        }
+
+        .welcome-card p {
+            margin: 6px 0;
+
+            color: #667085;
+
+            font-size: 15px;
+        }
+
+        .role-badge {
+            display: inline-block;
+
+            margin-top: 12px;
+
+            background: #e8eef9;
+
+            color: #173b7a;
+
+            padding: 7px 15px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+        /* =========================
+           SECTION TITLE
+        ========================= */
+
+        .section-title {
+            color: #173b7a;
+
+            margin: 0 0 18px 0;
+
+            font-size: 21px;
+        }
+
+        /* =========================
+           MODULE GRID
+        ========================= */
+
+        .module-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+
             gap: 20px;
         }
 
-        .card {
+        /* =========================
+           MODULE CARD
+        ========================= */
+
+        .module-card {
             background: white;
+
+            border-radius: 12px;
+
             padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+            min-height: 200px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.08);
+
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s;
+
+            border-top: 4px solid #173b7a;
         }
 
-        .card h3 {
-            margin-top: 0;
-            color: navy;
+        .module-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 7px 18px rgba(0,0,0,0.12);
         }
 
-        .card a {
+        .module-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .module-card h3 {
+            margin: 0 0 8px 0;
+
+            color: #173b7a;
+
+            font-size: 18px;
+        }
+
+        .module-card p {
+            color: #667085;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+            min-height: 45px;
+        }
+
+        /* =========================
+           BLUE BUTTON
+        ========================= */
+
+        .open-btn {
             display: inline-block;
+
             margin-top: 10px;
-            padding: 10px 15px;
-            background-color: navy;
+
+            background: #173b7a;
+
             color: white;
+
             text-decoration: none;
-            border-radius: 5px;
-        }
 
-        .logout {
-            margin-top: 30px;
-        }
+            padding: 9px 18px;
 
-        .logout a {
-            color: red;
+            border-radius: 6px;
+
+            font-size: 13px;
+
             font-weight: bold;
-            text-decoration: none;
         }
+
+        .open-btn:hover {
+            background: #102d5e;
+        }
+
+        /* =========================
+           ADMINISTRATION
+        ========================= */
+
+        .admin-section {
+            margin-top: 35px;
+        }
+
+        /* SAME BLUE STYLE AS OTHER CARDS */
+
+        .admin-card {
+            border-top: 4px solid #173b7a;
+        }
+
+        .admin-btn {
+            background: #173b7a;
+        }
+
+        .admin-btn:hover {
+            background: #102d5e;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            margin-top: 45px;
+
+            background: #173b7a;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 16px;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 12px 15px;
+            }
+
+            .brand-name {
+                font-size: 19px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .welcome-card {
+                padding: 22px;
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
-<div class="header">
-    <h1>SecureDoc</h1>
-    <p>Secure Digital Document Management System</p>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<div class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🔐
+        </div>
+
+        <div>
+
+            <div class="brand-name">
+                SecureDoc
+            </div>
+
+            <div class="brand-subtitle">
+                Secure Digital Document Management System
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="{{ url_for('logout') }}"
+        class="logout-btn"
+    >
+        Logout
+    </a>
+
 </div>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
 
 <div class="container">
 
-    <div class="welcome">
-        <h2>Welcome, {{ username }}!</h2>
-        <p>Your Role: <strong>{{ role }}</strong></p>
+
+    <!-- =========================
+         WELCOME
+    ========================= -->
+
+    <div class="welcome-card">
+
+        <h1>
+            Welcome, {{ session.get('username') }}!
+        </h1>
+
+        <p>
+            Manage cases, documents and digital evidence
+            securely from one place.
+        </p>
+
+        <span class="role-badge">
+
+            Role:
+            {{ session.get('role') }}
+
+        </span>
+
     </div>
 
-    {% if role == "admin" %}
 
-<div style="background: whitesmoke; padding: 15px; margin: 20px 0; border-radius: 8px; text-align: center;">
 
-    <strong>🔔 Pending User Approvals:</strong>
-    {{ pending_users }}
+    <!-- =========================
+         SYSTEM MODULES
+    ========================= -->
 
-    <br><br>
+    <h2 class="section-title">
+        System Modules
+    </h2>
 
-    <a href="{{ url_for('manage_users') }}"
-       style="color: navy; font-weight: bold; text-decoration: none;">
-        Open User Management
-    </a>
 
-</div>
+    <div class="module-grid">
 
-{% endif %}
-    <h2>System Modules</h2>
 
-    <div class="modules">
-        {% if role == "admin" %}
+        <!-- CASE MANAGEMENT -->
 
-<div class="card">
+        <div class="module-card">
 
-    <h3>👥 User Management</h3>
+            <div class="module-icon">
+                📁
+            </div>
+
+            <h3>
+                Case Management
+            </h3>
+
+            <p>
+                Create, assign and manage legal
+                and investigation cases.
+            </p>
+
+            <a
+                href="{{ url_for('cases') }}"
+                class="open-btn"
+            >
+                Open
+            </a>
+
+        </div>
+
+
+
+        <!-- SEARCH -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                🔎
+            </div>
+
+            <h3>
+                Search & Retrieval
+            </h3>
+
+            <p>
+                Search and quickly retrieve
+                saved cases and information.
+            </p>
+
+            <a
+                href="{{ url_for('view_cases') }}"
+                class="open-btn"
+            >
+                Search
+            </a>
+
+        </div>
+
+
+
+        <!-- DOCUMENT MANAGEMENT -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                📄
+            </div>
+
+            <h3>
+                Document Management
+            </h3>
+
+            <p>
+                Upload, store and manage
+                case-related documents securely.
+            </p>
+
+            <a
+                href="{{ url_for('upload_document') }}"
+                class="open-btn"
+            >
+                Open
+            </a>
+
+        </div>
+
+
+
+        <!-- DOCUMENT INTEGRITY -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                🛡️
+            </div>
+
+            <h3>
+                Document Integrity
+            </h3>
+
+            <p>
+                Verify document integrity using
+                SHA-256 hash verification.
+            </p>
+
+            <a
+                href="{{ url_for('verify_documents') }}"
+                class="open-btn"
+            >
+                Verify
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         ADMINISTRATION
+    ========================= -->
+
+    {% if session.get('role') in ['super_admin', 'admin'] %}
+
+        <div class="admin-section">
+
+            <h2 class="section-title">
+                Administration
+            </h2>
+
+
+            <div class="module-grid">
+
+
+                <!-- USER MANAGEMENT -->
+
+                <div class="module-card admin-card">
+
+                    <div class="module-icon">
+                        👥
+                    </div>
+
+                    <h3>
+                        User Management
+                    </h3>
+
+                    <p>
+                        Manage users, roles and
+                        police station assignments.
+                    </p>
+
+                    <a
+                        href="{{ url_for('manage_users') }}"
+                        class="open-btn admin-btn"
+                    >
+                        Manage Users
+                    </a>
+
+                </div>
+
+
+
+              <!-- APPROVED USERS -->
+
+<div class="module-card admin-card">
+
+    <div class="module-icon">
+        ✅
+    </div>
+
+    <h3>
+        Approved Users
+    </h3>
 
     <p>
-        Manage registered users and approve pending accounts.
+        View users whose accounts have been approved.
     </p>
 
-    <a href="/manage-users">
-        Manage Users
+    <a
+        href="{{ url_for('approved_users') }}"
+        class="open-btn admin-btn"
+    >
+        View Approved Users
     </a>
 
 </div>
 
-{% endif %}
 
-        {% if role in ["admin", "investigator"] %}
-        <div class="card">
-            <h3>📁 Case Management</h3>
-            <p>Create and manage legal or investigation cases.</p>
-            <a href="/cases">Open</a>
+
+                <!-- DOCUMENT PERMISSIONS -->
+
+                <div class="module-card admin-card">
+
+                    <div class="module-icon">
+                        🔐
+                    </div>
+
+                    <h3>
+                        Document Permissions
+                    </h3>
+
+                    <p>
+                        Manage read and write permissions
+                        for secured case documents.
+                    </p>
+
+                    <a
+                        href="{{ url_for('documents') }}"
+                        class="open-btn admin-btn"
+                    >
+                        Manage Permissions
+                    </a>
+
+                </div>
+
+
+            </div>
+
         </div>
-        {% endif %}
 
-        <div class="card">
-            <h3>🔎 Search & Retrieval</h3>
-            <p>Search and retrieve saved cases quickly.</p>
-            <a href="/view-cases">Search</a>
-        </div>
+    {% endif %}
 
-        {% if role in ["admin", "investigator", "forensic_officer"] %}
-        <div class="card">
-            <h3>📄 Document Management</h3>
-            <p>Upload and manage case-related documents.</p>
-            <a href="/upload-document">Open</a>
-        </div>
-
-        <div class="card">
-            <h3>🛡️ Document Integrity</h3>
-            <p>Verify documents using SHA-256.</p>
-            <a href="/documents">Verify</a>
-        </div>
-        {% endif %}
-
-        {% if role in ["admin", "auditor"] %}
-        <div class="card">
-            <h3>📋 Audit & Activity</h3>
-            <p>View system activities and security logs.</p>
-            <a href="/audit-logs">View Logs</a>
-        </div>
-        {% endif %}
-
-    </div>
-
-    <div class="logout">
-        <a href="/logout">Logout</a>
-    </div>
 
 </div>
 
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    SecureDoc © 2026
+
+    <br>
+
+    Secure Digital Document Management System
+
+</footer>
+
+
 </body>
+
 </html>

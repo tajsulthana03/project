@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Document Permissions - SecureDoc</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .header {
+            background: #1f3c88;
+            color: white;
+            padding: 20px 35px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #1f3c88;
+        }
+
+        .document-info {
+            background: #f4f6f8;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .document-info p {
+            margin: 8px 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .permission-box {
+            margin-top: 20px;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .checkbox-row {
+            margin: 15px 0;
+        }
+
+        .checkbox-row input {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .checkbox-row label {
+            display: inline;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        .save {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #1f3c88;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .save:hover {
+            background: #162d66;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 18px;
+            background: #555;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back:hover {
+            background: #333;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #d1e7dd;
+            border: 1px solid #badbcc;
+            border-radius: 5px;
+            color: #0f5132;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            background: #1f3c88;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .yes {
+            color: green;
+            font-weight: bold;
+        }
+
+        .no {
+            color: red;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>SecureDoc</h1>
+
+    <p>
+        Document Permission Management
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="flash">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <div class="card">
+
+
+        <h2>
+            Manage Document Permission
+        </h2>
+
+
+        <div class="document-info">
+
+            <p>
+                <strong>Document ID:</strong>
+                {{ document.document_id }}
+            </p>
+
+            <p>
+                <strong>File Name:</strong>
+                {{ document.file_name }}
+            </p>
+
+            <p>
+                <strong>Document Type:</strong>
+                {{ document.document_type or "Not specified" }}
+            </p>
+
+            <p>
+                <strong>Case:</strong>
+                {{ document.case_number or "Not assigned" }}
+            </p>
+
+        </div>
+
+
+        <form method="POST">
+
+
+            <label for="user_id">
+                Select User
+            </label>
+
+
+            <select
+                name="user_id"
+                id="user_id"
+                required
+            >
+
+                <option value="">
+                    -- Select User --
+                </option>
+
+
+                {% for user in users %}
+
+                    <option value="{{ user.id }}">
+
+                        {{ user.username }}
+                        -
+                        {{ user.role }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <div class="permission-box">
+
+                <h3>
+                    Access Permissions
+                </h3>
+
+
+                <div class="checkbox-row">
+
+                    <input
+                        type="checkbox"
+                        name="can_read"
+                        id="can_read"
+                        value="1"
+                    >
+
+                    <label for="can_read">
+                        Read Permission
+                    </label>
+
+                </div>
+
+
+                <div class="checkbox-row">
+
+                    <input
+                        type="checkbox"
+                        name="can_write"
+                        id="can_write"
+                        value="1"
+                    >
+
+                    <label for="can_write">
+                        Write Permission
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="save"
+            >
+                Save Permission
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+    <div class="card">
+
+
+        <h2>
+            Existing Permissions
+        </h2>
+
+
+        {% if permissions %}
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>User</th>
+
+                    <th>Role</th>
+
+                    <th>Read</th>
+
+                    <th>Write</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+            {% for permission in permissions %}
+
+            <tr>
+
+                <td>
+                    {{ permission.username }}
+                </td>
+
+                <td>
+                    {{ permission.role }}
+                </td>
+
+                <td>
+
+                    {% if permission.can_read %}
+
+                        <span class="yes">
+                            Granted
+                        </span>
+
+                    {% else %}
+
+                        <span class="no">
+                            Denied
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if permission.can_write %}
+
+                        <span class="yes">
+                            Granted
+                        </span>
+
+                    {% else %}
+
+                        <span class="no">
+                            Denied
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+
+        {% else %}
+
+            <p>
+                No permissions have been assigned to this document yet.
+            </p>
+
+        {% endif %}
+
+
+        <!-- BACK TO DASHBOARD -->
+
+<div style="
+    text-align: center;
+    margin: 35px 0 25px 0;
+">
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        style="
+            display: inline-block;
+            background: #173b7a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        "
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>

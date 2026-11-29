@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Permissions - SecureDoc</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #1f3c88;
+            color: white;
+            padding: 20px 35px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #1f3c88;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f4f6f8;
+        }
+
+        .yes {
+            color: green;
+            font-weight: bold;
+        }
+
+        .no {
+            color: red;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 20px;
+            color: gray;
+            text-align: center;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 18px;
+            background: #1f3c88;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back:hover {
+            background: #162d66;
+        }
+
+        .manage {
+            display: inline-block;
+            padding: 8px 12px;
+            background: #7c3aed;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .manage:hover {
+            background: #5b21b6;
+        }
+
+        @media(max-width: 900px) {
+
+            .card {
+                overflow-x: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>SecureDoc</h1>
+
+    <p>
+        Document Permission Management
+    </p>
+
+</header>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+
+        <h2>Existing Document Permissions</h2>
+
+
+        <p>
+            View and manage Read and Write permissions
+            assigned to users for documents.
+        </p>
+
+
+        {% if permissions %}
+
+
+        <table>
+
+
+            <thead>
+
+                <tr>
+
+                    <th>Permission ID</th>
+
+                    <th>Document ID</th>
+
+                    <th>Document Name</th>
+
+                    <th>User ID</th>
+
+                    <th>Username</th>
+
+                    <th>Read</th>
+
+                    <th>Write</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+            {% for permission in permissions %}
+
+
+            <tr>
+
+
+                <td>
+                    {{ permission.id }}
+                </td>
+
+
+                <td>
+                    {{ permission.document_id }}
+                </td>
+
+
+                <td>
+                    {{ permission.file_name }}
+                </td>
+
+
+                <td>
+                    {{ permission.user_id }}
+                </td>
+
+
+                <td>
+                    {{ permission.username }}
+                </td>
+
+
+                <td>
+
+                    {% if permission.can_read %}
+
+                        <span class="yes">
+                            Granted
+                        </span>
+
+                    {% else %}
+
+                        <span class="no">
+                            Denied
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    {% if permission.can_write %}
+
+                        <span class="yes">
+                            Granted
+                        </span>
+
+                    {% else %}
+
+                        <span class="no">
+                            Denied
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    <a
+                        href="{{ url_for(
+                            'document_permissions',
+                            document_id=permission.document_id
+                        ) }}"
+                        class="manage"
+                    >
+                        Manage
+                    </a>
+
+                </td>
+
+
+            </tr>
+
+
+            {% endfor %}
+
+
+            </tbody>
+
+
+        </table>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+            <h3>
+                No permissions have been assigned yet.
+            </h3>
+
+            <p>
+                Open a document from the Documents page
+                and click "Permission" to assign access.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+       <!-- BACK TO DASHBOARD -->
+
+<div style="
+    text-align: center;
+    margin: 35px 0 25px 0;
+">
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        style="
+            display: inline-block;
+            background: #173b7a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        "
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</div>
+
+
+</body>
+
+</html>

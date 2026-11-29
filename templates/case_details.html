@@ -79,7 +79,7 @@
             background: whitesmoke;
         }
 
-        /* VIEW DOCUMENT BUTTON */
+        /* VIEW DOCUMENT */
 
         .view {
             display: inline-block;
@@ -95,7 +95,7 @@
             background: darkblue;
         }
 
-        /* VERIFY INTEGRITY BUTTON */
+        /* VERIFY */
 
         .verify {
             display: inline-block;
@@ -104,10 +104,26 @@
             padding: 8px 12px;
             text-decoration: none;
             border-radius: 5px;
+            margin-bottom: 5px;
         }
 
         .verify:hover {
             background: green;
+        }
+
+        /* EDIT */
+
+        .edit {
+            display: inline-block;
+            background: darkorange;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .edit:hover {
+            background: orange;
         }
 
         .hash {
@@ -130,6 +146,13 @@
 
         .back:hover {
             color: darkblue;
+        }
+
+        .permission {
+            font-size: 12px;
+            color: darkgreen;
+            font-weight: bold;
+            margin-top: 5px;
         }
 
     </style>
@@ -267,6 +290,8 @@
 
                 <td>
 
+                    <!-- VIEW -->
+
                     <a
                         class="view"
                         href="{{ url_for('view_document', document_id=document.document_id) }}"
@@ -277,12 +302,35 @@
 
                     <br>
 
+
+                    <!-- VERIFY -->
+
                     <a
                         class="verify"
                         href="{{ url_for('verify_document', document_id=document.document_id) }}"
                     >
                         Verify Integrity
                     </a>
+
+
+                    <!-- EDIT / UPDATE -->
+
+                    {% if document.can_write == 1 %}
+
+                        <br>
+
+                        <a
+                            class="edit"
+                            href="{{ url_for('edit_document', document_id=document.document_id) }}"
+                        >
+                            ✏️ Edit / Update Document
+                        </a>
+
+                        <div class="permission">
+                            Write Permission Granted
+                        </div>
+
+                    {% endif %}
 
                 </td>
 
@@ -299,7 +347,8 @@
 
 
         <p class="empty">
-            No documents have been uploaded for this case yet.
+            No authorized documents have been uploaded
+            for this case yet.
         </p>
 
 
@@ -307,20 +356,33 @@
 
     </div>
 
+<!-- BACK TO DASHBOARD -->
 
+<div style="
+    text-align: center;
+    margin: 35px 0 25px 0;
+">
 
-    <!-- NAVIGATION -->
-
-    <a class="back" href="/view-cases">
-        ← Back to Saved Cases
-    </a>
-
-
-    <a class="back" href="/dashboard">
+    <a
+        href="{{ url_for('dashboard') }}"
+        style="
+            display: inline-block;
+            background: #173b7a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        "
+    >
         ← Back to Dashboard
     </a>
 
+</div>
 
+    
 </div>
 
 

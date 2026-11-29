@@ -1,273 +1,849 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>SecureDoc - User Management</title>
 
+
     <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: whitesmoke;
+            background: #f4f6f8;
+            color: #222;
         }
+
+
+        /* ========================= */
+        /* HEADER - SAME THEME */
+        /* ========================= */
 
         .header {
-            background: navy;
+            background: #173b7a;
             color: white;
-            padding: 20px;
-            text-align: center;
+            padding: 20px 40px;
         }
+
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+
+        .header p {
+            margin: 6px 0 0;
+            font-size: 14px;
+        }
+
+
+        /* ========================= */
+        /* MAIN CONTAINER */
+        /* ========================= */
 
         .container {
-            width: 94%;
+            width: 92%;
             max-width: 1200px;
-            margin: 30px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px gray;
+            margin: 35px auto;
         }
 
-        h2 {
-            color: navy;
+
+        /* ========================= */
+        /* PAGE TITLE */
+        /* ========================= */
+
+        .page-title {
+            margin-bottom: 25px;
         }
+
+
+        .page-title h2 {
+            margin: 0;
+            color: #173b7a;
+            font-size: 26px;
+        }
+
+
+        .page-title p {
+            margin-top: 8px;
+            color: #666;
+        }
+
+
+        /* ========================= */
+        /* CARDS */
+        /* ========================= */
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+
+        .card h3 {
+            margin-top: 0;
+            color: #173b7a;
+            font-size: 20px;
+        }
+
+
+        /* ========================= */
+        /* INFORMATION BOX */
+        /* ========================= */
+
+        .info-box {
+            background: #eef3ff;
+            border-left: 5px solid #173b7a;
+            padding: 13px 16px;
+            margin: 18px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            border-radius: 4px;
+        }
+
+
+        /* ========================= */
+        /* TABLE */
+        /* ========================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
         }
+
 
         th {
-            background: navy;
+            background: #173b7a;
             color: white;
-            padding: 12px;
+            padding: 13px;
+            text-align: left;
+            white-space: nowrap;
         }
+
 
         td {
-            padding: 12px;
-            border-bottom: 1px solid lightgray;
-            text-align: center;
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
         }
+
+
+        tr:hover {
+            background: #f7f9fc;
+        }
+
+
+        /* ========================= */
+        /* STATION NAME */
+        /* ========================= */
+
+        .station-name {
+            font-weight: bold;
+            color: #173b7a;
+        }
+
+
+        .not-assigned {
+            color: #999;
+            font-style: italic;
+        }
+
+
+        /* ========================= */
+        /* STATUS */
+        /* ========================= */
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
 
         .pending {
-            color: orange;
-            font-weight: bold;
+            background: #fff3cd;
+            color: #856404;
         }
+
 
         .approved {
-            color: green;
-            font-weight: bold;
+            background: #d4edda;
+            color: #155724;
         }
 
-        .rejected {
-            color: red;
+
+        /* ========================= */
+        /* ROLE BADGES */
+        /* ========================= */
+
+        .role-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
             font-weight: bold;
+            background: #eef3ff;
+            color: #173b7a;
         }
 
-        select {
-            padding: 7px;
-            border: 1px solid gray;
-            border-radius: 5px;
+
+        .super-admin-badge {
+            background: #212529;
+            color: white;
         }
+
+
+        .admin-badge {
+            background: #6f42c1;
+            color: white;
+        }
+
+
+        /* ========================= */
+        /* STATION FORM */
+        /* ========================= */
+
+        .station-form {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+
+        .station-form select {
+            min-width: 160px;
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 13px;
+            background: white;
+        }
+
+
+        /* ========================= */
+        /* BUTTONS */
+        /* ========================= */
 
         button {
-            padding: 7px 12px;
-            background: navy;
-            color: white;
             border: none;
-            border-radius: 5px;
             cursor: pointer;
+            padding: 9px 14px;
+            border-radius: 6px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
         }
 
-        button:hover {
-            background: darkblue;
+
+        .assign-btn {
+            background: #173b7a;
         }
 
-        .back {
+
+        .assign-btn:hover {
+            background: #0f2b5c;
+        }
+
+
+        .approve-btn {
+            text-decoration: none;
+            background: #198754;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
             display: inline-block;
-            margin-top: 20px;
-            padding: 10px 18px;
-            background: navy;
+        }
+
+
+        .approve-btn:hover {
+            background: #146c43;
+        }
+
+
+        .assign-case-btn {
+            display: inline-block;
+            margin-top: 8px;
+            text-decoration: none;
+            background: #173b7a;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+
+        .assign-case-btn:hover {
+            background: #0f2b5c;
+        }
+
+
+        .no-action {
+            color: #777;
+            font-size: 13px;
+        }
+
+
+        /* ========================= */
+        /* EMPTY MESSAGE */
+        /* ========================= */
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+
+        /* ========================= */
+        /* BACK TO DASHBOARD */
+        /* SAME AS OTHER PAGES */
+        /* ========================= */
+
+        .back-container {
+            text-align: center;
+            margin: 35px 0 25px 0;
+        }
+
+
+        .back-button {
+            display: inline-block;
+            background: #173b7a;
             color: white;
             text-decoration: none;
+            padding: 11px 24px;
             border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
         }
 
-        .admin-note {
-            background: whitesmoke;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+
+        .back-button:hover {
+            background: #0f2b5c;
         }
+
+
+        /* ========================= */
+        /* FOOTER */
+        /* ========================= */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+
+
+        /* ========================= */
+        /* MOBILE */
+        /* ========================= */
+
+        @media (max-width: 768px) {
+
+            .header {
+                padding: 18px 20px;
+            }
+
+
+            .container {
+                width: 94%;
+            }
+
+
+            .card {
+                padding: 20px;
+            }
+
+
+            .page-title h2 {
+                font-size: 22px;
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
-<div class="header">
 
-    <h1>SecureDoc - User Management</h1>
+    <!-- ========================= -->
+    <!-- HEADER -->
+    <!-- ========================= -->
 
-    <p>Admin User Approval and Role Management</p>
+    <div class="header">
 
-</div>
+        <h1>
+            SecureDoc
+        </h1>
 
-
-<div class="container">
-
-    <h2>Registered Users</h2>
-
-    <div class="admin-note">
-
-        <strong>Admin Control:</strong>
-
-        Admin can approve pending users and assign
-        appropriate roles to registered users.
+        <p>
+            Secure Digital Document Management System
+        </p>
 
     </div>
 
 
-    <table>
 
-        <tr>
-
-            <th>ID</th>
-
-            <th>Username</th>
-
-            <th>Email</th>
-
-            <th>Role</th>
-
-            <th>Status</th>
-
-            <th>Created At</th>
-
-            <th>Action</th>
-
-        </tr>
+    <div class="container">
 
 
-        {% for user in users %}
+        <!-- ========================= -->
+        <!-- PAGE TITLE -->
+        <!-- ========================= -->
 
-        <tr>
+        <div class="page-title">
 
-            <td>
-                {{ user.id }}
-            </td>
+            <h2>
+                User Management
+            </h2>
 
+            <p>
+                Manage registered users, roles, police stations,
+                and case assignments.
+            </p>
 
-            <td>
-                {{ user.username }}
-            </td>
-
-
-            <td>
-                {{ user.email }}
-            </td>
-
-
-            <td>
-
-                <form
-                    method="POST"
-                    action="{{ url_for('change_role', user_id=user.id) }}"
-                >
-
-                    <select name="role">
-
-                        <option value="investigator"
-                            {% if user.role == "investigator" %}
-                            selected
-                            {% endif %}
-                        >
-                            Investigator
-                        </option>
+        </div>
 
 
-                        <option value="forensic_officer"
-                            {% if user.role == "forensic_officer" %}
-                            selected
-                            {% endif %}
-                        >
-                            Forensic Officer
-                        </option>
+
+        <!-- ========================= -->
+        <!-- POLICE STATIONS -->
+        <!-- ========================= -->
+
+        <div class="card">
+
+            <h3>
+                Registered Police Stations
+            </h3>
 
 
-                        <option value="auditor"
-                            {% if user.role == "auditor" %}
-                            selected
-                            {% endif %}
-                        >
-                            Auditor
-                        </option>
+            <div class="info-box">
+
+                Police stations registered in the SecureDoc system.
+
+                Police stations are managed by the
+                <strong>Super Admin</strong>.
+
+            </div>
 
 
-                        <option value="admin"
-                            {% if user.role == "admin" %}
-                            selected
-                            {% endif %}
-                        >
-                            Admin
-                        </option>
+            {% if stations %}
 
-                    </select>
+                <div class="table-wrapper">
 
-                    <button type="submit">
-                        Update
-                    </button>
+                    <table>
 
-                </form>
+                        <thead>
 
-            </td>
+                            <tr>
 
+                                <th>Station ID</th>
 
-            <td class="{{ user.account_status }}">
+                                <th>Station Name</th>
 
-                {{ user.account_status }}
+                                <th>Station Code</th>
 
-            </td>
+                                <th>Location</th>
+
+                            </tr>
+
+                        </thead>
 
 
-            <td>
-                {{ user.created_at }}
-            </td>
+                        <tbody>
+
+                            {% for station in stations %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ station.station_id }}
+                                    </td>
 
 
-            <td>
+                                    <td>
 
-                {% if user.account_status == "pending" %}
+                                        <span class="station-name">
+                                            {{ station.station_name }}
+                                        </span>
 
-                    <a
-                        href="{{ url_for('approve_user', user_id=user.id) }}"
-                        style="color:green; font-weight:bold;"
-                    >
-                        Approve
-                    </a>
-
-                {% else %}
-
-                    -
-
-                {% endif %}
-
-            </td>
-
-        </tr>
-
-        {% endfor %}
-
-    </table>
+                                    </td>
 
 
-    <a
-        href="{{ url_for('dashboard') }}"
-        class="back"
-    >
-        Back to Dashboard
-    </a>
+                                    <td>
+                                        {{ station.station_code or '-' }}
+                                    </td>
 
-</div>
+
+                                    <td>
+                                        {{ station.location or '-' }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="info-box">
+
+                    No police stations have been registered yet.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- USERS -->
+        <!-- ========================= -->
+
+        <div class="card">
+
+            <h3>
+                Registered Users
+            </h3>
+
+
+            {% if users %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Username</th>
+
+                                <th>Email</th>
+
+                                <th>Role</th>
+
+                                <th>Police Station</th>
+
+                                <th>Status</th>
+
+                                <th>Created At</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for user in users %}
+
+                                <tr>
+
+
+                                    <!-- ID -->
+
+                                    <td>
+                                        {{ user.id }}
+                                    </td>
+
+
+
+                                    <!-- USERNAME -->
+
+                                    <td>
+                                        {{ user.username }}
+                                    </td>
+
+
+
+                                    <!-- EMAIL -->
+
+                                    <td>
+                                        {{ user.email }}
+                                    </td>
+
+
+
+                                    <!-- ROLE -->
+
+                                    <td>
+
+                                        {% if user.role == 'super_admin' %}
+
+                                            <span class="role-badge super-admin-badge">
+                                                Super Admin
+                                            </span>
+
+                                        {% elif user.role == 'admin' %}
+
+                                            <span class="role-badge admin-badge">
+                                                Admin
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="role-badge">
+                                                {{ user.role }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+
+                                    <!-- POLICE STATION -->
+
+                                    <td>
+
+                                        {% if user.station_name %}
+
+                                            <span class="station-name">
+                                                {{ user.station_name }}
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="not-assigned">
+                                                Not Assigned
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+
+                                    <!-- STATUS -->
+
+                                    <td>
+
+                                        {% if user.account_status == 'pending' %}
+
+                                            <span class="status pending">
+                                                Pending
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status approved">
+                                                Approved
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+
+                                    <!-- CREATED -->
+
+                                    <td>
+                                        {{ user.user_created_at }}
+                                    </td>
+
+
+
+                                    <!-- ACTION -->
+
+                                    <td>
+
+
+                                        {% if user.account_status == 'pending' %}
+
+
+                                            <!-- APPROVE -->
+
+                                            <a
+                                                href="{{ url_for('approve_user', user_id=user.id) }}"
+                                                class="approve-btn"
+                                            >
+                                                Approve
+                                            </a>
+
+
+                                        {% elif user.role == 'super_admin' %}
+
+
+                                            <!-- SUPER ADMIN -->
+
+                                            <span class="no-action">
+                                                Full System Access
+                                            </span>
+
+
+                                        {% else %}
+
+
+                                            <!-- ASSIGN STATION -->
+
+                                            {% if stations %}
+
+                                                <form
+                                                    method="POST"
+                                                    action="{{ url_for('assign_station', user_id=user.id) }}"
+                                                    class="station-form"
+                                                >
+
+                                                    <select
+                                                        name="station_id"
+                                                        required
+                                                    >
+
+                                                        <option value="">
+                                                            Select Station
+                                                        </option>
+
+
+                                                        {% for station in stations %}
+
+                                                            <option
+                                                                value="{{ station.station_id }}"
+                                                                {% if user.station_id == station.station_id %}
+                                                                    selected
+                                                                {% endif %}
+                                                            >
+
+                                                                {{ station.station_name }}
+
+                                                            </option>
+
+                                                        {% endfor %}
+
+                                                    </select>
+
+
+                                                    <button
+                                                        type="submit"
+                                                        class="assign-btn"
+                                                    >
+                                                        Assign Station
+                                                    </button>
+
+                                                </form>
+
+                                            {% else %}
+
+                                                <span class="no-action">
+                                                    Add a station first
+                                                </span>
+
+                                            {% endif %}
+
+
+
+                                            <!-- ASSIGN CASE -->
+
+                                            <a
+                                                href="{{ url_for('assign_case', user_id=user.id) }}"
+                                                class="assign-case-btn"
+                                            >
+                                                Assign Case
+                                            </a>
+
+
+                                        {% endif %}
+
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            {% else %}
+
+                <div class="empty-message">
+
+                    No registered users found.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- BACK TO DASHBOARD -->
+        <!-- ========================= -->
+
+        <div class="back-container">
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="back-button"
+            >
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer>
+        SecureDoc
+    </footer>
+
 
 </body>
+
 </html>

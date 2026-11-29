@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SecureDoc - Super Admin</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #1f3c88;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1350px;
+            margin: 30px auto;
+        }
+
+        .top-bar {
+            margin-bottom: 25px;
+        }
+
+        .top-bar h2 {
+            margin: 0;
+            color: #1f3c88;
+        }
+
+        .top-bar p {
+            color: #666;
+            margin-top: 7px;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .section h3 {
+            margin-top: 0;
+            color: #1f3c88;
+        }
+
+        .info-box {
+            background: #eef4ff;
+            border-left: 5px solid #1f3c88;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        select {
+            min-width: 200px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            padding: 10px 16px;
+            border-radius: 5px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            background: #198754;
+        }
+
+        .add-btn:hover {
+            background: #146c43;
+        }
+
+        .assign-btn {
+            background: #1f3c88;
+        }
+
+        .assign-btn:hover {
+            background: #162d68;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background: #b02a37;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        th {
+            background: #1f3c88;
+            color: white;
+            padding: 13px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: #f7f9fc;
+        }
+
+        .station-name {
+            font-weight: bold;
+            color: #1f3c88;
+        }
+
+        .admin-name {
+            font-weight: bold;
+            color: #198754;
+        }
+
+        .not-assigned {
+            color: #999;
+            font-style: italic;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1f3c88;
+        }
+
+        .back-dashboard {
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #555;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #333;
+        }
+
+        .flash-message {
+            background: #eef4ff;
+            border-left: 5px solid #1f3c88;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+
+            .card-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .card-row {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 98%;
+            }
+
+            header {
+                padding: 18px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ========================= -->
+<!-- HEADER -->
+<!-- ========================= -->
+
+<header>
+
+    <h1>
+        SecureDoc
+    </h1>
+
+    <p>
+        Secure Digital Document Management System
+    </p>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- ========================= -->
+    <!-- TITLE -->
+    <!-- ========================= -->
+
+    <div class="top-bar">
+
+        <h2>
+            Super Admin Dashboard
+        </h2>
+
+        <p>
+            Central administration and police station management
+        </p>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- FLASH MESSAGES -->
+    <!-- ========================= -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="flash-message">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- ========================= -->
+    <!-- SUMMARY CARDS -->
+    <!-- ========================= -->
+
+    <div class="card-row">
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Police Stations
+            </div>
+
+            <div class="card-value">
+                {{ station_count }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Admins
+            </div>
+
+            <div class="card-value">
+                {{ admin_count }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Users
+            </div>
+
+            <div class="card-value">
+                {{ user_count }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Cases
+            </div>
+
+            <div class="card-value">
+                {{ case_count }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- ADD POLICE STATION -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <h3>
+            Add Police Station
+        </h3>
+
+        <div class="info-box">
+
+            Super Admin can register police stations
+            in the SecureDoc system.
+
+        </div>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('add_station') }}"
+        >
+
+            <div class="form-row">
+
+
+                <input
+                    type="text"
+                    name="station_name"
+                    placeholder="Police Station Name"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    name="station_code"
+                    placeholder="Station Code"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Location / City"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="add-btn"
+                >
+
+                    + Add Station
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- POLICE STATIONS -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <h3>
+            Registered Police Stations
+        </h3>
+
+
+        {% if stations %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Station ID
+                        </th>
+
+                        <th>
+                            Station Name
+                        </th>
+
+                        <th>
+                            Station Code
+                        </th>
+
+                        <th>
+                            Location
+                        </th>
+
+                        <th>
+                            Created At
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for station in stations %}
+
+                    <tr>
+
+                        <td>
+                            {{ station.station_id }}
+                        </td>
+
+                        <td>
+
+                            <span class="station-name">
+
+                                {{ station.station_name }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{ station.station_code or '-' }}
+                        </td>
+
+                        <td>
+                            {{ station.location or '-' }}
+                        </td>
+
+                        <td>
+                            {{ station.station_created_at }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="info-box">
+
+            No police stations have been registered yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- CREATE ADMIN -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <h3>
+            Create Admin
+        </h3>
+
+
+        <div class="info-box">
+
+            Super Admin can create an Admin account
+            and assign that Admin to a police station.
+
+        </div>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('create_admin') }}"
+        >
+
+            <div class="form-row">
+
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Admin Username"
+                    required
+                >
+
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Admin Email"
+                    required
+                >
+
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Admin Password"
+                    required
+                >
+
+
+                <select
+                    name="station_id"
+                    required
+                >
+
+                    <option value="">
+                        Select Police Station
+                    </option>
+
+
+                    {% for station in stations %}
+
+                    <option
+                        value="{{ station.station_id }}"
+                    >
+
+                        {{ station.station_name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <button
+                    type="submit"
+                    class="add-btn"
+                >
+
+                    + Create Admin
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- ADMIN LIST -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <h3>
+            Registered Admins
+        </h3>
+
+
+        {% if admins %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Username
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Police Station
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Created At
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for admin in admins %}
+
+                    <tr>
+
+                        <td>
+                            {{ admin.id }}
+                        </td>
+
+                        <td>
+
+                            <span class="admin-name">
+
+                                {{ admin.username }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{ admin.email }}
+                        </td>
+
+                        <td>
+
+                            {% if admin.station_name %}
+
+                                <span class="station-name">
+
+                                    {{ admin.station_name }}
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="not-assigned">
+
+                                    Not Assigned
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if admin.account_status == 'approved' %}
+
+                                <span class="status approved">
+
+                                    Approved
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="status pending">
+
+                                    {{ admin.account_status }}
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ admin.admin_created_at }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="info-box">
+
+            No Admin accounts found.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+
+  <!-- BACK TO DASHBOARD -->
+
+<div style="
+    text-align: center;
+    margin: 35px 0 25px 0;
+">
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        style="
+            display: inline-block;
+            background: #173b7a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        "
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- FOOTER -->
+<!-- ========================= -->
+
+<footer>
+
+    SecureDoc
+
+</footer>
+
+
+</body>
+
+</html>

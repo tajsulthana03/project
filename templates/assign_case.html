@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SecureDoc - Assign Case</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #1f3c88;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .page-title {
+            color: #1f3c88;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .user-details {
+            background: #f4f6f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .user-details p {
+            margin: 7px 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 7px;
+        }
+
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: white;
+            font-size: 14px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #1f3c88;
+        }
+
+        .permission-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .permission-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .permission-box label {
+            font-weight: normal;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .permission-box input {
+            margin-right: 8px;
+        }
+
+        .permission-box small {
+            display: block;
+            margin-top: 10px;
+            color: #666;
+        }
+
+        .assign-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #198754;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .assign-btn:hover {
+            background: #146c43;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-left: 10px;
+            text-decoration: none;
+            background: #555;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #333;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .info-message {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .no-cases {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .case-count {
+            margin-top: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>SecureDoc</h1>
+
+    <p>
+        Secure Digital Document Management System
+    </p>
+
+</header>
+
+
+<div class="container">
+
+
+    <h2 class="page-title">
+        Assign Case
+    </h2>
+
+
+    <!-- =====================================================
+         FLASH MESSAGES
+         ===================================================== -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="message
+                    {% if category == 'error' %}
+                        error-message
+                    {% elif category == 'info' %}
+                        info-message
+                    {% else %}
+                        success-message
+                    {% endif %}
+                ">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <div class="card">
+
+
+        <!-- =================================================
+             USER DETAILS
+             ================================================= -->
+
+        <div class="user-details">
+
+            <p>
+                <strong>Username:</strong>
+                {{ user.username }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ user.email }}
+            </p>
+
+            <p>
+                <strong>Role:</strong>
+                {{ user.role }}
+            </p>
+
+            {% if user.station_name %}
+
+                <p>
+                    <strong>Police Station:</strong>
+                    {{ user.station_name }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =================================================
+             ASSIGNMENT FORM
+             ================================================= -->
+
+        {% if cases %}
+
+            <form
+                method="POST"
+                action="{{ url_for('assign_case', user_id=user.id) }}"
+            >
+
+                <!-- CASE SELECTION -->
+
+                <label for="case_id">
+                    Select Case
+                </label>
+
+                <select
+                    id="case_id"
+                    name="case_id"
+                    required
+                >
+
+                    <option value="">
+                        -- Select a case --
+                    </option>
+
+
+                    {% for case in cases %}
+
+                        <option value="{{ case.case_id }}">
+
+                            {{ case.case_number }}
+                            -
+                            {{ case.title }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <div class="case-count">
+
+                    {{ cases|length }} case(s) available for assignment.
+
+                </div>
+
+
+                <!-- PERMISSIONS -->
+
+                <div class="permission-box">
+
+                    <div class="permission-title">
+                        Case Permissions
+                    </div>
+
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            name="can_read"
+                            value="1"
+                            checked
+                        >
+
+                        Read Permission
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            name="can_write"
+                            value="1"
+                        >
+
+                        Write Permission
+
+                    </label>
+
+
+                    <small>
+
+                        Write permission automatically includes
+                        Read permission.
+
+                    </small>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="assign-btn"
+                >
+
+                    Assign Case
+
+                </button>
+
+
+                <a
+                    href="{{ url_for('manage_users') }}"
+                    class="back-btn"
+                >
+
+                    Back to Manage Users
+
+                </a>
+
+            </form>
+
+
+        {% else %}
+
+            <div class="no-cases">
+
+                <strong>
+                    No cases available.
+                </strong>
+
+                <p>
+                    There are currently no cases available
+                    for assignment.
+                </p>
+
+                <a
+                    href="{{ url_for('manage_users') }}"
+                    class="back-btn"
+                >
+
+                    Back to Manage Users
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+<footer>
+
+    SecureDoc
+
+</footer>
+
+<!-- BACK TO DASHBOARD -->
+
+<div style="
+    text-align: center;
+    margin: 35px 0 25px 0;
+">
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        style="
+            display: inline-block;
+            background: #173b7a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        "
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
+</body>
+
+</html>

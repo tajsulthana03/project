@@ -1,5 +1,5 @@
-
 import pymysql
+
 
 def get_db_connection():
     connection = pymysql.connect(
@@ -8,6 +8,9 @@ def get_db_connection():
         user="root",
         password="tajsulthana0313@",
         database="securedoc",
-        connect_timeout=5
+        connect_timeout=5,
+        cursorclass=pymysql.cursors.DictCursor,
+        autocommit=False
     )
+
     return connection
